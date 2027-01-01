@@ -1,5 +1,21 @@
 # The Architect
 
+# The Architect
+
+![Python 3.14+](https://img.shields.io/badge/python-3.14+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Version](https://img.shields.io/badge/version-0.1.0-58a6ff?style=flat-square)
+![CI](https://github.com/jopedro-labs/the-architect/actions/workflows/ci.yml/badge.svg?branch=main)
+![License](https://img.shields.io/badge/license-MIT-607D8B?style=flat-square)
+<br />
+![Linter](https://img.shields.io/badge/linter-Ruff-000000?style=flat-square&logo=ruff&logoColor=white)
+![Type Check](https://img.shields.io/badge/types-mypy%20strict-2A6DB2?style=flat-square&logo=python&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+![GNU Make](https://img.shields.io/badge/env-GNU%20Make-active?style=flat-square&logo=gnu-make&logoColor=white)
+<br />
+![Security](https://img.shields.io/badge/security-Bandit-D97706?style=flat-square&logo=python&logoColor=white)
+![Dependencies](https://img.shields.io/badge/deps-pip--audit-2563EB?style=flat-square&logo=pypi&logoColor=white)
+![Secrets](https://img.shields.io/badge/secrets-Gitleaks-DC2626?style=flat-square&logo=git&logoColor=white)
+
 Central repository of specifications, skills, and guardrails for autonomous AI agents across
 `jopedro-labs` repositories.
 
@@ -61,7 +77,7 @@ The working repository is decoupled from the read-only execution checkout via a 
 - **Execution checkout (read-only):** `${HOME}/.local/share/the-architect-ro`
 - **Local runner bootstrap (external):** `.gemini/AGENTS.md` (references `rules/boot-hook.md` in
   the read-only checkout; not duplicated in this repository)
-- **Pinned commit SHA:** `8eacf9be5bccef5354205cc0d502d05348f8b8f0` (detached `HEAD`; advance
+- **Pinned commit SHA:** `8f32410cba3ec99cdfe79401d1970761a7742667` (detached `HEAD`; advance
   manually on stable promotions)
 - **Filesystem protection:** Write permissions removed via `chmod -R a-w` to prevent in-place
   modifications during agent runs.
@@ -69,10 +85,10 @@ The working repository is decoupled from the read-only execution checkout via a 
 ### Verification
 
 ```bash
-make -C <path-to-the-architect> verify-ro SHA=8eacf9be5bccef5354205cc0d502d05348f8b8f0
+make -C <path-to-the-architect> verify-ro SHA=8f32410cba3ec99cdfe79401d1970761a7742667
 ```
 
-Expected output: `RO_OK: 8eacf9be5bccef5354205cc0d502d05348f8b8f0` with exit code `0`.
+Expected output: `RO_OK: 8f32410cba3ec99cdfe79401d1970761a7742667` with exit code `0`.
 
 ### Explicit Update Procedure
 
