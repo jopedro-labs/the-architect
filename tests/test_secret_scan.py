@@ -24,6 +24,7 @@ class _ScannerModule(Protocol):
         """Return sorted tracked repository paths."""
         ...
 
+
 REPO_ROOT: Final[Path] = Path(__file__).resolve().parents[1]
 SCANNER_SCRIPT: Final[Path] = REPO_ROOT / "scripts" / "secret-scan.py"
 
