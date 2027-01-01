@@ -1,0 +1,41 @@
+# Secrets, keys, databases, and local environment files
+.env
+.env.*
+!.env.example
+!.env.template
+*.db
+*.sqlite*
+*.pem
+*.key
+*.p12
+
+# Python and tooling caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+coverage/
+
+# Logs and temporary artifacts
+.artifacts/
+logs/
+out/
+tmp/
+.tmp/
+*.log
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

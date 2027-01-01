@@ -1,0 +1,96 @@
+# Repository-specific the-sentinel baseline profile for the-architect.
+# Reconciles governance-repo structure (single stdlib scanner script, isolated
+# Makefile targets) without weakening ruff, mypy, bandit, pip-audit, or gitleaks.
+
+[project]
+requires-python = ">=3.14"
+
+[project.optional-dependencies]
+dev = [
+    "bandit>=1.7",
+    "mypy>=1.13",
+    "pip-audit>=2.7",
+    "pytest>=8.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.ruff.lint]
+# Security scanning is enforced directly by bandit on scripts/; S and RUF are
+# deferred to avoid false positives on secret-scan fixtures and explicit noqas.
+select = ["E", "W", "F", "I", "B", "C4", "UP", "SIM", "ANN"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", ".artifacts", "build", "dist"]
+skips = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.the_sentinel]
+baseline_version = "1.0-the-architect"
+target_python_version = "3.14"
+required_dev_tools = [
+    "ruff",
+    "mypy",
+    "bandit",
+    "pip-audit",
+    "pytest",
+    "pytest-cov",
+]
+required_sections = [
+    "project.requires-python",
+    "tool.ruff",
+    "tool.ruff.lint",
+    "tool.ruff.format",
+    "tool.mypy",
+    "tool.bandit",
+]
+
+[tool.the_sentinel.tools.pip_audit]
+strict = true
+ignore_vulns = []
+
+[tool.the_sentinel.tools.gitleaks]
+enabled = true
+no_git = true
+redact = true
+
+[tool.the_sentinel.makefile]
+require_phony = true
+required_targets = [
+    "install",
+    "install-dev",
+    "fix",
+    "check",
+    "secret-scan-boot",
+    "secret-scan-pre-report",
+    "audit",
+    "audit-with-report",
+]
+
+[tool.the_sentinel.makefile.targets.install]
+required_substrings = ["pip install"]
+forbidden_substrings = [".installed"]
+
+[tool.the_sentinel.makefile.targets.fix]
+required_substrings = ["ruff check --fix", "ruff format"]
+
+[tool.the_sentinel.makefile.targets.check]
+required_substrings = ["ruff check", "mypy", "bandit", "pip_audit", "pytest"]
